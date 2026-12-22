@@ -5,7 +5,7 @@ import model from './model.json';
 // Kelas: 0 = Bergizi, 1 = Tidak Bergizi (semua kategori BB/TB selain Gizi Baik).
 export const KELAS = ['Bergizi', 'Tidak Bergizi'];
 export const WARNA = ['success', 'danger'];
-// Rentang data latih. Di luar ini model hanya menebak dari ujung data, jadi input ditolak.
+// Rentang data latih. Di luar ini model hanya menebak dari ujung data. Hanya tinggi yang dibatasi di form.
 export const BATAS = model.batas as { umur: number[]; bb: number[]; tb: number[] };
 
 export function prediksi(jk: number, umur: number, bb: number, tb: number) {

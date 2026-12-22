@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonPage, IonText, IonTitle, IonToolbar } from '@ionic/react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -54,7 +55,7 @@ const Hasil: React.FC<{ user: string }> = ({ user }) => {
               <IonText color="medium"><p>Hasil ini perkiraan, bukan diagnosis. Konsultasikan ke posyandu atau tenaga kesehatan.</p></IonText>
             </div>
             <div className="no-print aksi">
-              <IonButton onClick={() => window.print()}>Cetak</IonButton>
+              {!Capacitor.isNativePlatform() && <IonButton onClick={() => window.print()}>Cetak</IonButton>}
               <IonButton fill="outline" onClick={() => simpanPdf(r)}>PDF</IonButton>
             </div>
           </>

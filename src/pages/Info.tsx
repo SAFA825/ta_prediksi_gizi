@@ -7,7 +7,7 @@ const Info: React.FC<{ user: string; onKeluar: () => void }> = ({ user, onKeluar
     <IonContent className="ion-padding">
       <div className="kartu-putih">
         <h2>Tentang aplikasi</h2>
-        <p>Aplikasi pemantauan gizi balita. Status gizi (Bergizi atau Tidak Bergizi menurut indeks BB/TB) diprediksi dengan algoritma Random Forest dari jenis kelamin, umur, berat, dan tinggi badan. Model dilatih dari data posyandu dan hanya berlaku untuk balita dalam rentang umur, berat, dan tinggi yang tertera di form. Saran ditulis oleh model AI gpt-oss lewat Groq.</p>
+        <p>Aplikasi pemantauan gizi balita. Status gizi (Bergizi atau Tidak Bergizi menurut indeks BB/TB) diprediksi dengan algoritma Random Forest dari jenis kelamin, umur, berat, dan tinggi badan. Model dilatih dari data posyandu (umur 0-54 bulan, berat 2-13 kg); di luar rentang itu hasilnya hanya perkiraan kasar. Saran ditulis oleh model AI gpt-oss lewat Groq.</p>
         <p>Hasil hanya perkiraan dan tidak menggantikan pemeriksaan di posyandu atau tenaga kesehatan.</p>
         <p>Data disimpan di perangkat ini. Yang dikirim ke Groq hanya umur, jenis kelamin, berat, tinggi, dan status. Nama balita tidak dikirim.</p>
       </div>

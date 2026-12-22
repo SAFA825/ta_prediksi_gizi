@@ -1,7 +1,10 @@
+import { Capacitor } from '@capacitor/core';
+import { Directory, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { jsPDF } from 'jspdf';
 import type { Riwayat } from './store';
 
-export function simpanPdf(r: Riwayat) {
+export async function simpanPdf(r: Riwayat) {
   const d = new jsPDF();
   let y = 20;
   d.setFontSize(16);
@@ -19,5 +22,9 @@ export function simpanPdf(r: Riwayat) {
     if (y > 280) { d.addPage(); y = 20; }
     d.text(b, 15, y);
   }
-  d.save(`gizi-${r.nama.replace(/\W+/g, '_')}.pdf`);
+  const nama = `gizi-${r.nama.replace(/\W+/g, '_')}.pdf`;
+  if (!Capacitor.isNativePlatform()) { d.save(nama); return; }
+  // WebView Android tidak bisa mengunduh blob: tulis ke cache lalu buka menu bagikan/simpan
+  const { uri } = await Filesystem.writeFile({ path: nama, data: d.output('datauristring').split(',')[1], directory: Directory.Cache });
+  await Share.share({ files: [uri] }).catch(() => {}); // menu ditutup pengguna
 }

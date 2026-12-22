@@ -17,8 +17,8 @@ const Input: React.FC<{ user: string }> = ({ user }) => {
   const kirim = () => {
     const umur = angka(f.umur), bb = angka(f.bb), tb = angka(f.tb);
     if (!f.nama.trim() || !f.jk) return setErr('Nama dan jenis kelamin wajib diisi');
-    if (!dalam(umur, BATAS.umur)) return setErr(`Umur harus ${BATAS.umur.join('-')} bulan`);
-    if (!dalam(bb, BATAS.bb)) return setErr(`Berat harus ${BATAS.bb.join('-')} kg`);
+    if (!(umur >= 0)) return setErr('Umur wajib diisi (bulan, tidak boleh negatif)'); // NaN -> ditolak
+    if (!(bb > 0)) return setErr('Berat wajib diisi (kg, lebih dari 0)');
     if (!dalam(tb, BATAS.tb)) return setErr(`Tinggi harus ${BATAS.tb.join('-')} cm`);
     const jk = f.jk === 'P' ? 1 : 0;
     const p = prediksi(jk, umur, bb, tb);
@@ -40,8 +40,8 @@ const Input: React.FC<{ user: string }> = ({ user }) => {
           <IonSelectOption value="L">Laki-laki</IonSelectOption>
           <IonSelectOption value="P">Perempuan</IonSelectOption>
         </IonSelect>
-        <IonInput label={`Umur (bulan, ${BATAS.umur.join('-')})`} labelPlacement="floating" fill="solid" type="number" inputmode="decimal" value={f.umur} onIonInput={ubah('umur')} />
-        <IonInput label={`Berat badan (kg, ${BATAS.bb.join('-')})`} labelPlacement="floating" fill="solid" type="number" inputmode="decimal" value={f.bb} onIonInput={ubah('bb')} />
+        <IonInput label="Umur (bulan)" labelPlacement="floating" fill="solid" type="number" inputmode="decimal" value={f.umur} onIonInput={ubah('umur')} />
+        <IonInput label="Berat badan (kg)" labelPlacement="floating" fill="solid" type="number" inputmode="decimal" value={f.bb} onIonInput={ubah('bb')} />
         <IonInput label={`Tinggi/panjang badan (cm, ${BATAS.tb.join('-')})`} labelPlacement="floating" fill="solid" type="number" inputmode="decimal" value={f.tb} onIonInput={ubah('tb')} />
         {err && <IonText color="danger"><p>{err}</p></IonText>}
         <IonButton expand="block" className="ion-margin-top" onClick={kirim}>Cek status gizi</IonButton>

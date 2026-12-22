@@ -1,7 +1,8 @@
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonPage, IonTitle, IonToolbar, useIonViewWillEnter } from '@ionic/react';
-import { trash } from 'ionicons/icons';
+import { download, trash } from 'ionicons/icons';
 import { useState } from 'react';
 import { WARNA } from '../lib/gizi';
+import { simpanPdf } from '../lib/pdf';
 import { hapus, Riwayat as R, semua } from '../lib/store';
 
 const Riwayat: React.FC<{ user: string }> = ({ user }) => {
@@ -21,6 +22,10 @@ const Riwayat: React.FC<{ user: string }> = ({ user }) => {
                 <p>{new Date(r.tgl).toLocaleDateString('id-ID')} - {r.umur} bln, {r.bb} kg, {r.tb} cm</p>
               </IonLabel>
               <IonBadge color={WARNA[r.kelas]} slot="end">{r.status}</IonBadge>
+              <IonButton slot="end" fill="clear" color="medium" aria-label={`Unduh PDF ${r.nama}`}
+                onClick={(e) => { e.stopPropagation(); e.preventDefault(); simpanPdf(r); }}>
+                <IonIcon icon={download} />
+              </IonButton>
               <IonButton slot="end" fill="clear" color="medium" aria-label={`Hapus ${r.nama}`}
                 onClick={(e) => { e.stopPropagation(); e.preventDefault(); hapus(user, r.id); setList(semua(user)); }}>
                 <IonIcon icon={trash} />

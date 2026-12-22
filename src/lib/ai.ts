@@ -22,5 +22,5 @@ export async function saranAI(r: Riwayat): Promise<string> {
   if (!res.ok) throw new Error(`Groq error ${res.status}`);
   const teks = (await res.json()).choices?.[0]?.message?.content?.trim();
   if (!teks) throw new Error('Groq tidak mengembalikan jawaban');
-  return teks;
+  return teks.replace(/\*\*/g, ''); // model kadang tetap memakai markdown tebal
 }

@@ -11,7 +11,8 @@ import {
   setupIonicReact
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { addCircleOutline, informationCircleOutline, timeOutline } from 'ionicons/icons';
+import { addCircleOutline, homeOutline, informationCircleOutline, timeOutline } from 'ionicons/icons';
+import Beranda from './pages/Beranda';
 import Hasil from './pages/Hasil';
 import Info from './pages/Info';
 import Input from './pages/Input';
@@ -53,22 +54,27 @@ setupIonicReact();
 
 const App: React.FC = () => {
   const [user, setUser] = useState(sesi());
-  if (!user) return <IonApp><Login onMasuk={setUser} /></IonApp>;
+  if (!user) return <IonApp><Login onMasuk={(u) => { history.replaceState(null, '', '/'); setUser(u); }} /></IonApp>;
   return (
     <IonApp>
       <IonReactRouter>
         <IonTabs>
           <IonRouterOutlet>
+            <Route path="/beranda" element={<Beranda user={user} />} />
             <Route path="/input" element={<Input user={user} />} />
             <Route path="/riwayat" element={<Riwayat user={user} />} />
             <Route path="/hasil/:id" element={<Hasil user={user} />} />
             <Route path="/info" element={<Info user={user} onKeluar={() => setUser(null)} />} />
-            <Route path="/" element={<Navigate to="/input" replace />} />
+            <Route path="/" element={<Navigate to="/beranda" replace />} />
           </IonRouterOutlet>
           <IonTabBar slot="bottom">
+            <IonTabButton tab="beranda" href="/beranda">
+              <IonIcon aria-hidden="true" icon={homeOutline} />
+              <IonLabel>Beranda</IonLabel>
+            </IonTabButton>
             <IonTabButton tab="input" href="/input">
               <IonIcon aria-hidden="true" icon={addCircleOutline} />
-              <IonLabel>Input</IonLabel>
+              <IonLabel>Prediksi</IonLabel>
             </IonTabButton>
             <IonTabButton tab="riwayat" href="/riwayat">
               <IonIcon aria-hidden="true" icon={timeOutline} />
