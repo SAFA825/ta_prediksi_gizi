@@ -1,0 +1,104 @@
+/* Tema mengikuti desain "Neobank": latar abu muda, kartu putih, tombol pil hitam, aksen hijau limau. */
+:root {
+  --ion-font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ion-background-color: #f3f4f6;
+  --ion-background-color-rgb: 243, 244, 246;
+  --ion-text-color: #1b1b1b;
+  --ion-text-color-rgb: 27, 27, 27;
+
+  --ion-color-primary: #1b1b1b;
+  --ion-color-primary-rgb: 27, 27, 27;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #181818;
+  --ion-color-primary-tint: #333333;
+
+  /* success = hijau limau, dipakai untuk "Gizi Baik" */
+  --ion-color-success: #c8f03c;
+  --ion-color-success-rgb: 200, 240, 60;
+  --ion-color-success-contrast: #1b1b1b;
+  --ion-color-success-contrast-rgb: 27, 27, 27;
+  --ion-color-success-shade: #b0d335;
+  --ion-color-success-tint: #cef350;
+
+  --ion-color-warning: #ffd66b;
+  --ion-color-warning-rgb: 255, 214, 107;
+  --ion-color-warning-contrast: #1b1b1b;
+  --ion-color-warning-contrast-rgb: 27, 27, 27;
+  --ion-color-warning-shade: #e0bc5e;
+  --ion-color-warning-tint: #ffda7a;
+
+  --ion-color-danger: #ff5c4d;
+  --ion-color-danger-rgb: 255, 92, 77;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e05144;
+  --ion-color-danger-tint: #ff6d5f;
+
+  --ion-color-medium: #8b909a;
+  --ion-color-medium-rgb: 139, 144, 154;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #7a7e87;
+  --ion-color-medium-tint: #979ca5;
+
+  --abu-baris: #f2f3f5;
+  --garis: #e3e5e8;
+}
+
+/* Header polos tanpa garis */
+ion-header::after { display: none; }
+ion-toolbar { --background: transparent; --border-width: 0; --min-height: 56px; }
+ion-title { font-weight: 600; font-size: 18px; text-align: center; padding-inline: 56px; }
+ion-back-button { --color: #1b1b1b; }
+ion-back-button::part(native) {
+  width: 40px; height: 40px; min-width: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--garis);
+}
+
+/* Kartu putih bersudut besar */
+.kartu-putih { background: #fff; border-radius: 24px; padding: 18px; margin: 0 0 16px; }
+.kartu-putih h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+
+/* Kartu hero hijau limau: satu-satunya elemen berwarna kuat */
+.hero { background: #c8f03c; border-radius: 24px; padding: 20px; margin: 0 0 16px; color: #1b1b1b; }
+.hero .merek { font-size: 32px; font-weight: 700; margin: 0; }
+.hero .besar { font-size: 30px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
+.hero p { margin: 0; }
+
+/* Salam di halaman utama */
+.salam { padding: 8px 16px 0; }
+.salam b { display: block; font-size: 22px; font-weight: 700; }
+.salam span { color: var(--ion-color-medium); font-size: 14px; }
+
+/* Baris label kecil + nilai, seperti "Personal info" */
+.baris { padding: 10px 0; }
+.baris small { display: block; color: var(--ion-color-medium); font-size: 12px; }
+.baris span { font-size: 15px; font-weight: 500; }
+
+/* Tombol pil */
+ion-button { --border-radius: 999px; --box-shadow: none; text-transform: none; font-weight: 600; letter-spacing: 0; height: 52px; }
+ion-button[fill='outline'] { --border-color: var(--garis); --color: #1b1b1b; --background: #fff; }
+ion-button[fill='clear'] { height: 44px; }
+
+/* Kolom isian abu muda di dalam kartu putih */
+ion-input, ion-select {
+  --background: var(--abu-baris); --border-radius: 16px; --highlight-height: 0;
+  --padding-start: 16px; --padding-end: 16px; border-radius: 16px;
+}
+ion-input + ion-input, ion-select, ion-input + ion-select { margin-top: 12px; }
+
+/* Lencana status */
+ion-badge { border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+
+/* Daftar riwayat: tiap baris kartu putih */
+ion-list { background: transparent; padding: 0 16px; }
+ion-item.kartu { --background: #fff; --border-radius: 20px; --inner-border-width: 0; --padding-start: 16px; margin-bottom: 12px; }
+ion-item.kartu h2 { font-weight: 600; font-size: 16px; }
+ion-item.kartu p { color: var(--ion-color-medium); font-size: 13px; }
+
+/* Tab bar putih membulat di atas */
+ion-tab-bar {
+  --background: #fff; --border: 0; border-radius: 28px 28px 0 0; padding-top: 6px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+}
+ion-tab-button { --color: #a3a8b0; --color-selected: #1b1b1b; font-weight: 500; }

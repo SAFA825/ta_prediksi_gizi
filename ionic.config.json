@@ -1,0 +1,7 @@
+{
+  "name": "prediksi_gizi",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

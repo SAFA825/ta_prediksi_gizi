@@ -1,0 +1,9 @@
+.saran { white-space: pre-wrap; margin: 0 0 12px; }
+.aksi { display: flex; gap: 12px; }
+.aksi ion-button { flex: 1; }
+
+@media print {
+  ion-header, ion-tab-bar, .no-print { display: none !important; }
+  ion-content::part(scroll) { overflow: visible !important; position: static !important; }
+  .hero, .kartu-putih { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
